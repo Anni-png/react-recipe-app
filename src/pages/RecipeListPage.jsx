@@ -58,7 +58,7 @@ padding={6}
 >Recipe finder</Heading>
 
 <Box maxWidth="500px" mx="auto" mb={8}>
-<Input placeholder='Search recipes of health labels...'
+<Input placeholder='Search recipes, labels, meal types or dish types...'
 value={search}
 onChange={(e) => setSearch(e.target.value)}
 mb={8}/>
