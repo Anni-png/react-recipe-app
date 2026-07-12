@@ -1,23 +1,52 @@
 import { data } from '../utils/data';
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Grid, Container, Box, Text, Image, Heading, Input } from "@chakra-ui/react";
 
 
 export const RecipeListPage = ({ onSelectRecipe }) => {
 
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
+
     const [search, setSearch] = useState("");
     const recipes = data.hits;
     const searchText = search.toLowerCase();
     const filteredRecipes = recipes.filter(({recipe}) => {
-        const { label, healthLabels } = recipe;
+        const { label, 
+                dietLabels,
+                cautions,
+                mealType,
+                dishType,
+                healthLabels,
+                } = recipe;
 
         return (               
             label.toLowerCase().includes(searchText) ||
-            healthLabels.some(healthLabel =>
-            healthLabel.toLowerCase().includes(searchText)
+
+            dietLabels.some((diet) =>
+                diet.toLowerCase().includes(searchText)
+            ) ||
+
+            cautions.some((caution) =>
+                caution.toLowerCase().includes(searchText)
+            ) ||
+
+            mealType.some((meal) =>
+                meal.toLowerCase().includes(searchText)
+            ) || 
+
+            dishType.some((dish) =>
+                dish.toLowerCase().includes(searchText)
+            ) || 
+
+            healthLabels.some((healthLabel) =>
+                healthLabel.toLowerCase().includes(searchText)
             )
         );
     });
+
+
     return (
     
 <Container maxW="1600px" py={7} >

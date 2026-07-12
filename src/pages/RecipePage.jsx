@@ -4,6 +4,10 @@ import { Button, Container, Box, Text, Heading, SimpleGrid, Image } from "@chakr
 
 export const RecipePage = ({ recipe, onBack }) => {
 
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, []);
+
     const {
         label,
         image,
@@ -16,10 +20,6 @@ export const RecipePage = ({ recipe, onBack }) => {
         totalNutrients,
         yield: servings,
     } = recipe;
-
-    useEffect(() => {
-        window.scrollTo(0, 0);
-    }, []);
 
     const {
         ENERC_KCAL,
