@@ -156,7 +156,7 @@ mb={8}/>
 <Text padding="0 0 10px 0">Cautions:</Text>
 
 <Box display="flex" gap={2} flexWrap="wrap">
-{cautions.map((caution) => (
+            {cautions.map((caution) => (
     <Box
     key={caution}
     bg="darkturquoise"
@@ -165,13 +165,13 @@ mb={8}/>
     py={1}>
     {caution}
     </Box>
-))}
+    ))}
 </Box>
 </>
 )}
-    </Box>
-    </Box>
-    );
+</Box>
+</Box>
+);
 })}
     </Grid>
     </Container>
