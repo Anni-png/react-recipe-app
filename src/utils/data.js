@@ -17,6 +17,7 @@ export const data = JSON.parse(`{
           "Low Potassium",
           "Kidney-Friendly",
           "Vegetarian",
+          "Something here new",
           "Gluten-Free",
           "Wheat-Free",
           "Peanut-Free",
